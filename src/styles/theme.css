@@ -1,0 +1,23 @@
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+@layer components {
+  .panel-frame {
+    @apply rounded-[28px] border border-white/10 bg-white/[0.045] shadow-panel backdrop-blur-md;
+  }
+
+  .control-button {
+    @apply rounded-full border border-white/10 bg-steel-900/80 px-4 py-3 text-sm text-steel-100 transition hover:border-accent-500/40 hover:text-accent-300;
+  }
+
+  .callout-panel {
+    @apply rounded-2xl border border-accent-500/20 bg-steel-900/90 px-4 py-3 shadow-panel backdrop-blur-md;
+  }
+
+  .callout-label {
+    @apply text-[11px] uppercase tracking-[0.25em] text-accent-300;
+  }
+}
