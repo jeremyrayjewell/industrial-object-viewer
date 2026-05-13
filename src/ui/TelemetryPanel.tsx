@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import type { MachineTelemetry, MetricSeries } from '../data/types';
+import type { MachineTelemetry, MetricSeries } from '../lib/telemetry';
 
 interface TelemetryPanelProps {
   telemetry: MachineTelemetry;

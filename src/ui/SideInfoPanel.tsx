@@ -1,7 +1,7 @@
-import type { MachineSummary, PartMetadata } from '../data/types';
+import type { MachinePartManifest, MachineSummary } from '../machines/types';
 
 interface SideInfoPanelProps {
-  selectedPart: PartMetadata;
+  selectedPart: MachinePartManifest;
   machineSummary: MachineSummary;
 }
 
@@ -17,7 +17,7 @@ export function SideInfoPanel({
             Technical Information
           </p>
           <h2 className="mt-2 text-xl font-semibold text-steel-100">
-            {selectedPart.name}
+            {selectedPart.label}
           </h2>
         </div>
         <span className="rounded-full border border-accent-500/25 bg-accent-500/10 px-3 py-1 text-xs text-accent-300">

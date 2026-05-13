@@ -17,7 +17,7 @@ export function TopBar({ systemStatus }: TopBarProps) {
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <StatusBadge label="System" value={systemStatus} />
         <StatusBadge label="Scene" value="Interactive" />
-        <StatusBadge label="Model" value="Procedural MVP" />
+        <StatusBadge label="Model" value="GLTF Ready" />
       </div>
     </header>
   );

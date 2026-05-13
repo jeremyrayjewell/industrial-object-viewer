@@ -10,24 +10,28 @@ def get_mock_telemetry() -> TelemetryResponse:
         machine_id="IOV-X120",
         metrics=[
             TelemetryMetric(
+                key="vibration",
                 label="Vibration",
                 unit="mm/s",
                 value=round(random.uniform(3.0, 5.1), 2),
                 status="good",
             ),
             TelemetryMetric(
+                key="rpm",
                 label="RPM",
                 unit="rpm",
                 value=round(random.uniform(3980, 4720), 0),
                 status="good",
             ),
             TelemetryMetric(
+                key="temperature",
                 label="Temperature",
                 unit="°C",
                 value=round(random.uniform(74, 89), 1),
-                status="observe",
+                status="warn",
             ),
             TelemetryMetric(
+                key="efficiency",
                 label="Efficiency",
                 unit="%",
                 value=round(random.uniform(87, 94), 1),

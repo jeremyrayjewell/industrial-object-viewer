@@ -1,16 +1,18 @@
 import { Canvas } from '@react-three/fiber';
 import { Suspense } from 'react';
 import { ViewerScene } from '../scenes/ViewerScene';
-import type { PartId } from '../data/types';
+import type { MachineDefinition, MachinePartId } from '../machines/types';
 
 interface SceneCanvasProps {
+  machine: MachineDefinition;
   exploded: boolean;
-  selectedPartId: PartId;
-  onSelectPart: (partId: PartId) => void;
+  selectedPartId: MachinePartId;
+  onSelectPart: (partId: MachinePartId) => void;
   resetCameraToken: number;
 }
 
 export function SceneCanvas({
+  machine,
   exploded,
   selectedPartId,
   onSelectPart,
@@ -25,6 +27,7 @@ export function SceneCanvas({
     >
       <Suspense fallback={null}>
         <ViewerScene
+          machine={machine}
           exploded={exploded}
           selectedPartId={selectedPartId}
           onSelectPart={onSelectPart}

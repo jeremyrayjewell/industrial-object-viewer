@@ -2,23 +2,26 @@ import { Grid, OrbitControls } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { IndustrialObject } from '../components/IndustrialObject';
-import type { PartId } from '../data/types';
+import { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import { MachineRenderer } from '../machines/MachineRenderer';
+import type { MachineDefinition, MachinePartId } from '../machines/types';
 
 interface ViewerSceneProps {
+  machine: MachineDefinition;
   exploded: boolean;
-  selectedPartId: PartId;
-  onSelectPart: (partId: PartId) => void;
+  selectedPartId: MachinePartId;
+  onSelectPart: (partId: MachinePartId) => void;
   resetCameraToken: number;
 }
 
 export function ViewerScene({
+  machine,
   exploded,
   selectedPartId,
   onSelectPart,
   resetCameraToken,
 }: ViewerSceneProps) {
-  const controlsRef = useRef<any>(null);
+  const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const camera = useThree((state) => state.camera);
   const scene = useThree((state) => state.scene);
   const targetCameraPosition = useRef(new THREE.Vector3(4.8, 3.1, 5.6));
@@ -52,7 +55,8 @@ export function ViewerScene({
       <pointLight position={[0, 2.4, 3.6]} intensity={1} color="#9ac8ff" />
 
       <group position={[0, 0, 0]}>
-        <IndustrialObject
+        <MachineRenderer
+          machine={machine}
           exploded={exploded}
           selectedPartId={selectedPartId}
           onSelectPart={onSelectPart}

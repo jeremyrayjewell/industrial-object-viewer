@@ -3,9 +3,10 @@ import { TopBar } from './ui/TopBar';
 import { SideInfoPanel } from './ui/SideInfoPanel';
 import { TelemetryPanel } from './ui/TelemetryPanel';
 import { ControlBar } from './ui/ControlBar';
-import { machineSummary, objectParts } from './data/mockMachine';
-import type { MachineTelemetry, PartId } from './data/types';
 import { useTelemetry } from './hooks/useTelemetry';
+import { demoMachine } from './machines/demoMachine';
+import type { MachinePartId } from './machines/types';
+import type { MachineTelemetry } from './lib/telemetry';
 
 const SceneCanvas = lazy(async () => {
   const module = await import('./components/SceneCanvas');
@@ -13,13 +14,16 @@ const SceneCanvas = lazy(async () => {
 });
 
 export default function App() {
-  const [selectedPartId, setSelectedPartId] = useState<PartId>('housing');
+  const [selectedPartId, setSelectedPartId] = useState<MachinePartId>(
+    demoMachine.manifest.parts[0]?.id ?? 'housing',
+  );
   const [exploded, setExploded] = useState(false);
   const [resetCameraToken, setResetCameraToken] = useState(0);
   const telemetry = useTelemetry();
 
   const selectedPart = useMemo(
-    () => objectParts.find((part) => part.id === selectedPartId) ?? objectParts[0],
+    () => demoMachine.manifest.parts.find((part) => part.id === selectedPartId)
+      ?? demoMachine.manifest.parts[0],
     [selectedPartId],
   );
 
@@ -37,6 +41,7 @@ export default function App() {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(149,200,255,0.16),transparent_28%),linear-gradient(180deg,rgba(12,18,24,0.9),rgba(6,9,13,0.98))]" />
             <Suspense fallback={<SceneLoadingState />}>
               <SceneCanvas
+                machine={demoMachine}
                 exploded={exploded}
                 selectedPartId={selectedPartId}
                 onSelectPart={setSelectedPartId}
@@ -53,7 +58,7 @@ export default function App() {
           <aside className="grid gap-3 xl:grid-rows-[minmax(0,1fr)_280px]">
             <SideInfoPanel
               selectedPart={selectedPart}
-              machineSummary={machineSummary}
+              machineSummary={demoMachine.manifest.summary}
             />
             <TelemetryPanel telemetry={telemetry} />
           </aside>

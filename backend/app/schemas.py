@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -9,10 +11,11 @@ class HealthResponse(BaseModel):
 
 
 class TelemetryMetric(BaseModel):
+    key: Literal["vibration", "rpm", "temperature", "efficiency"]
     label: str
     unit: str
     value: float
-    status: str
+    status: Literal["good", "warn", "alert"]
 
 
 class TelemetryResponse(BaseModel):
